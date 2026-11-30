@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kő papír olló</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="container">
+        <div>
+ 
+            <h1>Kő - Papír - Olló</h1>
+        </div>
+        <div>
+            <label for="nev">Add meg a neved:</label>
+            <input id="nev" type="text" name="nev">
+            <p id="nevhiba"></p>
+            <br>
+            <label for="email">Add meg az email címed:</label>
+            <input id="email" type="email" name="email">
+            <p id="emailhiba"></p>
+            <button onclick="Ellenorzes()">Ellenőrzés</button>
+
+
+            <h2>Válassz!</h2>
+        </div>
+        <div id="kepek">
+            <img src="img/ko.png" alt="" id="ko" onclick="jatek('ko')">
+            <img src="img/papir.png" alt="" id="papir" onclick="jatek('papir')">
+            <img src="img/ollo.png" alt="" id="ollo" onclick="jatek('ollo')">
+        </div>
+ 
+        <div>
+            <h2>Gép választása</h2>
+            <img src="img/ollo.png" alt="" id="gepValasztasKep">
+        </div>
+   
+        <div >
+            <h1 id="eredmenyH1">Eredmény: </h1>
+            <h2 id="vegsoEredmeny"></h2>
+        </div>
+        <button onclick="Ujrakezdes()">Ujrakezdés</button>
+        <div id="pontok">
+            <h3 id="jatekosNeve">Te pontod</h3>
+            <p id="jatekosPontja"></p>
+            <h3>Gép pontja</h3>
+            <p id="gepPontja"></p>
+        </div>
+        
+        
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
