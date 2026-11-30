@@ -138,4 +138,5 @@ function Ujrakezdes(){
     document.getElementById("jatekosPontja").innerHTML = jatekosPont
     document.getElementById("gepPontja").innerHTML = gepPont
     document.getElementById("kepek").style.pointerEvents = "auto"
+    document.getElementById("vegsoEredmeny").innerHTML = ""
 }

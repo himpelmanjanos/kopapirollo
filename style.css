@@ -7,7 +7,7 @@ img{
 }
 #container{
     text-align: center;
-    width: 800px;
+    width: 45%;
     margin: auto;
     box-shadow: 5px 5px 5px 5px rgba(144, 238, 144, 0.5);
     color: green;
@@ -21,4 +21,36 @@ img{
 }
 div{
     padding-top: 1%;
+}
+
+
+@media(max-width: 1200px) {
+    img{
+        width: 11vw;
+    }
+
+    label{
+        display: block;
+    }
+}
+
+@media(max-width: 700px) {
+    #kepek{
+        display: flex;
+        flex-direction: column;
+    }
+
+    img{
+        width: 15vw;
+    }
+    
+    #container {
+        width: 80%;
+    }
+}
+
+@media(max-width: 500px) {
+    img{
+        width: 25vw;
+    }
 }
