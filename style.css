@@ -1,11 +1,14 @@
-#kepek{
+
+#kepek {
     display: flex;
 }
-img{
+
+img {
     width: 10vw;
     margin: auto;
 }
-#container{
+
+#container {
     text-align: center;
     width: 45%;
     margin: auto;
@@ -14,43 +17,56 @@ img{
     border-radius: 3%;
     font-family: Arial;
 }
-#pontok p{
+
+#pontok p {
     color: red;
     text-shadow: 1px 1px red;
     padding-bottom: 1%;
 }
-div{
+
+div {
     padding-top: 1%;
 }
 
+#jelentkezes {
+    text-align: center;
+    width: 45%;
+    min-height: 150px;
+    margin: auto;
+    box-shadow: 5px 5px 5px 5px rgba(144, 238, 144, 0.5);
+    color: green;
+    border-radius: 3%;
+    font-family: Arial;
+}
 
 @media(max-width: 1200px) {
-    img{
+    img {
         width: 11vw;
     }
 
-    label{
+    label {
         display: block;
     }
 }
 
 @media(max-width: 700px) {
-    #kepek{
+    #kepek {
         display: flex;
         flex-direction: column;
     }
 
-    img{
+    img {
         width: 15vw;
     }
-    
+
     #container {
         width: 80%;
+        height: 100vh;
     }
 }
 
 @media(max-width: 500px) {
-    img{
+    img {
         width: 25vw;
     }
 }
