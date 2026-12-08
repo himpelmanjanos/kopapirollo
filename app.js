@@ -9,6 +9,9 @@ let beVanJelentkezve = false
 let aktualisFelhasznalo = null
 let jatekVege = false
 
+document.getElementById("container").style.display = "none"
+
+// felhasznalok
 let felhasznalok = [
     {
         nev: "superadmin",
@@ -17,171 +20,111 @@ let felhasznalok = [
     }
 ]
 
-
+// jatek
 function jatek(elem) {
-
     if (beVanJelentkezve == false) {
-        document.getElementById("eredmenyH1").innerHTML = "Először jelentkezz be!"
+        return
     }
 
-    else if (jatekVege == false) {
+    if (jatekVege == true) {
+        return
+    }
+    document.getElementById("ko").style.border = "none"
+    document.getElementById("papir").style.border = "none"
+    document.getElementById("ollo").style.border = "none"
+    document.getElementById(elem).style.border = "3px solid red"
+    // gep valasztasa
+    let rnd = Math.floor(Math.random() * 3)
+    let valasztasok = ["ko", "papir", "ollo"]
+    let gepValasztas = valasztasok[rnd]
+    document.getElementById("gepValasztasKep").src =
+        `img/${gepValasztas}.png`
+    // eredmeny
+    let eredmeny = ""
+    if (elem == gepValasztas) {
+        eredmeny = "Döntetlen"
+    } else if (
+        (elem == "ko" && gepValasztas == "ollo") ||
+        (elem == "papir" && gepValasztas == "ko") ||
+        (elem == "ollo" && gepValasztas == "papir")
+    ) {
+        eredmeny = nev + " nyert"
+    } else {
+        eredmeny = "A gép nyert"
+    }
+    // pontok
+    if (eredmeny == nev + " nyert") {
+        jatekosPont++
+    } else if (eredmeny == "A gép nyert") {
+        gepPont++
+    }
+    document.getElementById("jatekosPontja").innerHTML = jatekosPont
+    document.getElementById("gepPontja").innerHTML = gepPont
+    document.getElementById("eredmenyH1").innerHTML = "Eredmény: " + eredmeny
 
-        document.getElementById('ko').style.border = "0px solid white"
-        document.getElementById('papir').style.border = "0px solid white"
-        document.getElementById('ollo').style.border = "0px solid white"
-
-        document.getElementById(elem).style.border = "3px solid red"
-
-        let rnd = Math.floor(Math.random() * 3)
-        let valasztasok = ["ko", "papir", "ollo"]
-        let gepValasztas = valasztasok[rnd]
-
-        const gepValasztasKep = document.getElementById("gepValasztasKep")
-        gepValasztasKep.src = `img/${gepValasztas}.png`
-
-        let eredmeny
-
-        if (elem == "ko") {
-            if (gepValasztas == "ko") {
-                eredmeny = "Döntetlen"
-            }
-            else if (gepValasztas == "papir") {
-                eredmeny = "A gép nyert"
-            }
-            else {
-                eredmeny = `${nev} nyert`
-            }
-        }
-
-        else if (elem == "papir") {
-            if (gepValasztas == "papir") {
-                eredmeny = "Döntetlen"
-            }
-            else if (gepValasztas == "ollo") {
-                eredmeny = "A gép nyert"
-            }
-            else {
-                eredmeny = `${nev} nyert`
-            }
-        }
-
-        else if (elem == "ollo") {
-            if (gepValasztas == "ollo") {
-                eredmeny = "Döntetlen"
-            }
-            else if (gepValasztas == "ko") {
-                eredmeny = "A gép nyert"
-            }
-            else {
-                eredmeny = `${nev} nyert`
-            }
-        }
-
-        if (eredmeny == `${nev} nyert`) {
-            jatekosPont++
-            document.getElementById("jatekosPontja").innerHTML = jatekosPont
-        }
-
-        else if (eredmeny == "A gép nyert") {
-            gepPont++
-            document.getElementById("gepPontja").innerHTML = gepPont
-        }
-
-        document.getElementById("eredmenyH1").innerHTML = `Eredmény: ${eredmeny}`
-
-        if (gepPont == 10) {
-
-            document.getElementById("vegsoEredmeny").innerHTML = "Végső eredmény: gép nyert"
-
-            document.getElementById("kepek").style.pointerEvents = "none"
-
-            jatekVege = true
-        }
-
-        else if (jatekosPont == 10) {
-
-            document.getElementById("vegsoEredmeny").innerHTML = `Végső eredmény: ${nev} nyert`
-
-            aktualisFelhasznalo.nyeresSzam++
-
-            document.getElementById("nyeresek").innerHTML = aktualisFelhasznalo.nyeresSzam
-
-            document.getElementById("kepek").style.pointerEvents = "none"
-
-            jatekVege = true
-        }
+    // jatek vege
+    if (gepPont == 10) {
+        document.getElementById("vegsoEredmeny").innerHTML = "Végső eredmény: a gép nyert!"
+        document.getElementById("kepek").style.pointerEvents = "none"
+        jatekVege = true
+    } else if (jatekosPont == 10) {
+        document.getElementById("vegsoEredmeny").innerHTML =
+            "Végső eredmény: " + nev + " nyert!"
+        aktualisFelhasznalo.nyeresSzam++
+        document.getElementById("nyeresek").innerHTML = aktualisFelhasznalo.nyeresSzam
+        document.getElementById("kepek").style.pointerEvents = "none"
+        jatekVege = true
     }
 }
 
-
-// Ellenőrzés
-function Ellenorzes() {
-
-    email = document.getElementById("email").value
-    nev = document.getElementById("nev").value
-
+// ellenorzes
+function ellenorzes() {
+    email = document.getElementById("email").value.trim()
+    nev = document.getElementById("nev").value.trim()
     joNev = false
     joEmail = false
-
-    var szamok = /[0-9]/
-    var hasNumber = RegExp.prototype.test.bind(szamok)
-
+    let szamok = /[0-9]/
     if (nev == "") {
-        document.getElementById("nevhiba").innerHTML = "Nem adtál meg semmit"
-    }
-
-    else if (nev.length > 20 && hasNumber(nev) == true) {
-        document.getElementById("nevhiba").innerHTML = "Túl hosszú a neved, és számot is adtál meg! 20+ karakter."
-    }
-
-    else if (nev.length < 8 && hasNumber(nev) == true) {
-        document.getElementById("nevhiba").innerHTML = "Túl rövid a neved, és számot is adtál meg! Min 8 karakter."
-    }
-
-    else if (nev.length > 20) {
-        document.getElementById("nevhiba").innerHTML = "Túl hosszú a neved! 20+ karakter"
-    }
-
-    else if (nev.length < 8) {
-        document.getElementById("nevhiba").innerHTML = "Túl rövid a neved! Min 8 karakter"
-    }
-
-    else if (hasNumber(nev) == true) {
-        document.getElementById("nevhiba").innerHTML = "A neved számot is tartalmaz"
-    }
-
-    else {
-        document.getElementById("jatekosNeve").innerHTML = nev
+        document.getElementById("nevhiba").innerHTML =
+            "Nem adtál meg semmit!"
+    } else if (nev.length > 20 && szamok.test(nev)) {
+        document.getElementById("nevhiba").innerHTML =
+            "Túl hosszú a neved, és számot is tartalmaz!"
+    } else if (nev.length < 8 && szamok.test(nev)) {
+        document.getElementById("nevhiba").innerHTML =
+            "Túl rövid a neved, és számot is tartalmaz!"
+    } else if (nev.length > 20) {
+        document.getElementById("nevhiba").innerHTML =
+            "Túl hosszú a neved! Maximum 20 karakter."
+    } else if (nev.length < 8) {
+        document.getElementById("nevhiba").innerHTML =
+            "Túl rövid a neved! Minimum 8 karakter."
+    } else if (szamok.test(nev)) {
+        document.getElementById("nevhiba").innerHTML =
+            "A neved számot is tartalmaz!"
+    } else {
         document.getElementById("nevhiba").innerHTML = "Sikerült!"
         joNev = true
     }
-
-
+    // email ellenorzes
     if (email == "") {
-        document.getElementById("emailhiba").innerHTML = "Nem adtál meg semmit."
-    }
-
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        document.getElementById("emailhiba").innerHTML = "Nem jó a formátum"
-    }
-
-    else {
+        document.getElementById("emailhiba").innerHTML =
+            "Nem adtál meg semmit!"
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById("emailhiba").innerHTML =
+            "Nem megfelelő email formátum!"
+    } else {
         document.getElementById("emailhiba").innerHTML = "Sikerült!"
         joEmail = true
     }
 }
 
-
-// Regisztráció
-function Regisztracio() {
-
-    Ellenorzes()
-
+// regisztracio
+function regisztracio() {
+    ellenorzes()
     if (joNev == true && joEmail == true) {
-
         let vanNev = false
         let vanEmail = false
-
         for (let i = 0; i < felhasznalok.length; i++) {
 
             if (felhasznalok[i].nev.toLowerCase() == nev.toLowerCase()) {
@@ -195,36 +138,29 @@ function Regisztracio() {
 
         if (vanNev == true) {
             document.getElementById("nevhiba").innerHTML = "Ez a név már foglalt!"
-        }
-
-        else if (vanEmail == true) {
+        } else if (vanEmail == true) {
             document.getElementById("emailhiba").innerHTML = "Ezzel az email címmel már regisztráltak!"
-        }
-
-        else {
-
+        } else {
             felhasznalok.push({
                 nev: nev,
                 email: email,
                 nyeresSzam: 0
             })
-
-            document.getElementById("eredmenyH1").innerHTML = "Sikeres regisztráció!"
+            document.getElementById("jelentkezesHiba").innerHTML = "Sikeres regisztráció! Most már bejelentkezhetsz."
+            document.getElementById("nev").value = ""
+            document.getElementById("email").value = ""
+            document.getElementById("nevhiba").innerHTML = ""
+            document.getElementById("emailhiba").innerHTML = ""
         }
     }
 }
 
-
-// Bejelentkezés
-function Bejelentkezes() {
-
-    email = document.getElementById("email").value
-    nev = document.getElementById("nev").value
-
+// bejelentkezes
+function bejelentkezes() {
+    email = document.getElementById("email").value.trim()
+    nev = document.getElementById("nev").value.trim()
     let talalt = false
-
     for (let i = 0; i < felhasznalok.length; i++) {
-
         if (
             felhasznalok[i].nev.toLowerCase() == nev.toLowerCase() &&
             felhasznalok[i].email.toLowerCase() == email.toLowerCase()
@@ -233,45 +169,61 @@ function Bejelentkezes() {
             aktualisFelhasznalo = felhasznalok[i]
             talalt = true
         }
-    }
-
-    if (talalt == true) {
-
+    } if (talalt == true) {
         beVanJelentkezve = true
-        joNev = true
-        joEmail = true
-
         document.getElementById("jatekosNeve").innerHTML = nev
-        document.getElementById("nevhiba").innerHTML = "Sikeres bejelentkezés!"
-        document.getElementById("emailhiba").innerHTML = "Sikeres bejelentkezés!"
-
         document.getElementById("nyeresek").innerHTML = aktualisFelhasznalo.nyeresSzam
-
-        document.getElementById("eredmenyH1").innerHTML = `Üdvözöllek, ${nev}!`
-    }
-
-    else {
-
-        document.getElementById("eredmenyH1").innerHTML = "Hibás név vagy email! Regisztrálj először!"
-
+        document.getElementById("eredmenyH1").innerHTML = "Üdvözöllek, " + nev + "!"
+        document.getElementById("container").style.display = "block"
+        document.getElementById("jelentkezes").style.display = "none"
+        document.getElementById("kijel").style.display = "block"
+        document.getElementById("jelentkezesHiba").innerHTML = ""
+        document.getElementById("nevhiba").innerHTML = ""
+        document.getElementById("emailhiba").innerHTML = ""
+        ujrakezdes()
+    } else {
+        document.getElementById("jelentkezesHiba").innerHTML =
+            "Hibás név vagy email! Regisztrálj először!"
         beVanJelentkezve = false
         aktualisFelhasznalo = null
     }
 }
 
-
-// Újrakezdés
-function Ujrakezdes() {
-
+// ujrakezdes
+function ujrakezdes() {
     jatekosPont = 0
     gepPont = 0
-
-    document.getElementById("jatekosPontja").innerHTML = jatekosPont
-    document.getElementById("gepPontja").innerHTML = gepPont
-
+    document.getElementById("jatekosPontja").innerHTML = 0
+    document.getElementById("gepPontja").innerHTML = 0
     document.getElementById("kepek").style.pointerEvents = "auto"
-
     document.getElementById("vegsoEredmeny").innerHTML = ""
-
+    document.getElementById("eredmenyH1").innerHTML =
+        "Eredmény:"
+    document.getElementById("gepValasztasKep").src = "img/ollo.png"
+    document.getElementById("ko").style.border = "none"
+    document.getElementById("papir").style.border = "none"
+    document.getElementById("ollo").style.border = "none"
     jatekVege = false
+}
+
+// kijelentkezes
+function kijelentkezes() {
+    // jatek elrejtese
+    document.getElementById("container").style.display = "none"
+    // bejelentkezo oldal megjelenitese
+    document.getElementById("jelentkezes").style.display = "block"
+    // bejelentkezes allapotanak visszaallitasa
+    beVanJelentkezve = false
+    aktualisFelhasznalo = null
+    // mezok torlese
+    document.getElementById("nev").value = ""
+    document.getElementById("email").value = ""
+    // hibauzenetek visszaallitasa
+    document.getElementById("nevhiba").innerHTML = ""
+    document.getElementById("emailhiba").innerHTML = ""
+    document.getElementById("nevhiba").style.display = "block"
+    document.getElementById("emailhiba").style.display = "block"
+    document.getElementById("jelentkezesHiba").innerHTML = "Sikeresen kijelentkeztél!"
+    // jatek visszaallitasa
+    ujrakezdes()
 }

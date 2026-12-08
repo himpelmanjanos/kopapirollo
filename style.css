@@ -1,21 +1,65 @@
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial;
+    color: green;
+}
 
 #kepek {
     display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
 }
 
-img {
+#kepek img {
     width: 10vw;
+    max-width: 130px;
+    min-width: 70px;
     margin: auto;
+    cursor: pointer;
+    border-radius: 10px;
+    border: 0px solid white;
+}
+
+#gepValasztasKep {
+    width: 10vw;
+    max-width: 130px;
+    min-width: 70px;
 }
 
 #container {
+    display: none;
     text-align: center;
     width: 45%;
-    margin: auto;
+    min-height: 700px;
+    margin: 20px auto;
+    padding: 20px;
     box-shadow: 5px 5px 5px 5px rgba(144, 238, 144, 0.5);
     color: green;
     border-radius: 3%;
     font-family: Arial;
+}
+
+button {
+    background-color: white;
+    color: green;
+    font-family: Arial;
+    font-size: larger;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 5px 5px 5px 5px rgba(144, 238, 144, 0.5);
+    border: 1px solid green;
+    cursor: pointer;
+    margin: 10px;
+}
+
+button:hover {
+    background-color: lightgreen;
+}
+
+#reg {
+    margin-right: 20px;
 }
 
 #pontok p {
@@ -24,49 +68,126 @@ img {
     padding-bottom: 1%;
 }
 
-div {
-    padding-top: 1%;
+#pontok {
+    padding-top: 10px;
 }
 
 #jelentkezes {
     text-align: center;
     width: 45%;
-    min-height: 150px;
-    margin: auto;
+    min-height: 250px;
+    margin: 20px auto;
+    padding: 20px;
     box-shadow: 5px 5px 5px 5px rgba(144, 238, 144, 0.5);
     color: green;
     border-radius: 3%;
     font-family: Arial;
 }
 
+#jelentkezes label {
+    display: block;
+    margin-top: 15px;
+}
+
+#jelentkezes input {
+    width: 70%;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+#jelentkezes p {
+    color: red;
+    margin: 5px;
+}
+
+.hiba {
+    margin-bottom: 20px;
+}
+
+#kijel {
+    display: none;
+    margin: 20px auto;
+}
+
+#kijelentkezes {
+    display: flex;
+    justify-content: center;
+}
+
 @media(max-width: 1200px) {
-    img {
-        width: 11vw;
+
+    #container,
+    #jelentkezes {
+        width: 65%;
     }
 
-    label {
-        display: block;
-    }
 }
 
 @media(max-width: 700px) {
+
     #kepek {
         display: flex;
         flex-direction: column;
+        gap: 15px;
     }
 
-    img {
-        width: 15vw;
+    #kepek img {
+        width: 20vw;
+        max-width: 100px;
     }
 
-    #container {
-        width: 80%;
-        height: 100vh;
+    #gepValasztasKep {
+        width: 20vw;
     }
+
+    #container,
+    #jelentkezes {
+        width: 90%;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    #reg {
+        margin-right: 10px;
+    }
+
+    button {
+        font-size: medium;
+    }
+
+    #jelentkezes input {
+        width: 90%;
+    }
+
 }
 
 @media(max-width: 500px) {
-    img {
+
+    body {
+        padding: 5px;
+    }
+
+    #container,
+    #jelentkezes {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    #kepek img {
         width: 25vw;
     }
+
+    #gepValasztasKep {
+        width: 25vw;
+    }
+
+    button {
+        font-size: medium;
+        padding: 8px;
+    }
+
+    #reg {
+        margin-right: 0;
+    }
+
 }

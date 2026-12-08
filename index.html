@@ -8,47 +8,49 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <form id="jelentkezes" onsubmit="return false;">
+        <h1>Bejelentkezés</h1>
 
-    <div id="jelentkezes">
         <label for="nev">Add meg a neved:</label>
         <input id="nev" type="text" name="nev">
         <p id="nevhiba"></p>
-
-        <br>
 
         <label for="email">Add meg az email címed:</label>
         <input id="email" type="email" name="email">
         <p id="emailhiba"></p>
 
-        <button onclick="Ellenorzes()">Ellenőrzés</button>
-        <button onclick="Regisztracio()">Regisztráció</button>
-        <button onclick="Bejelentkezes()">Bejelentkezés</button>
-    </div>
+        <button type="button" id="reg" onclick="regisztracio()">Regisztráció</button>
+
+        <button type="button" onclick="bejelentkezes()">Bejelentkezés</button>
+
+        <h2 class="hiba" id="jelentkezesHiba">
+            Regisztrálj, vagy jelentkezz be!
+        </h2>
+    </form>
 
     <div id="container">
-
         <div>
             <h1>Kő - Papír - Olló</h1>
             <h2>Válassz!</h2>
         </div>
 
         <div id="kepek">
-            <img src="img/ko.png" alt="" id="ko" onclick="jatek('ko')">
-            <img src="img/papir.png" alt="" id="papir" onclick="jatek('papir')">
-            <img src="img/ollo.png" alt="" id="ollo" onclick="jatek('ollo')">
+            <img src="img/ko.png" alt="Kő" id="ko" onclick="jatek('ko')">
+            <img src="img/papir.png" alt="Papír" id="papir" onclick="jatek('papir')">
+            <img src="img/ollo.png" alt="Olló" id="ollo" onclick="jatek('ollo')">
         </div>
 
         <div>
             <h2>Gép választása</h2>
-            <img src="img/ollo.png" alt="" id="gepValasztasKep">
+            <img src="img/ollo.png" alt="Gép választása" id="gepValasztasKep">
         </div>
+
+        <button type="button" onclick="ujrakezdes()">Újrakezdés</button>
 
         <div>
             <h1 id="eredmenyH1">Eredmény:</h1>
             <h2 id="vegsoEredmeny"></h2>
         </div>
-
-        <button onclick="Ujrakezdes()">Újrakezdés</button>
 
         <div id="pontok">
             <h3 id="jatekosNeve">Te pontod</h3>
@@ -60,9 +62,12 @@
             <h3>Összes győzelem:</h3>
             <p id="nyeresek">0</p>
         </div>
-
+        <div id="kijelentkezes">
+            <button type="button" id="kijel" onclick="kijelentkezes()">
+                Kijelentkezés
+            </button>
+        </div>
     </div>
-
     <script src="app.js"></script>
 
 </body>
