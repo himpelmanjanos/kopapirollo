@@ -84,44 +84,48 @@ function ellenorzes() {
     joNev = false
     joEmail = false
     let szamok = /[0-9]/
+
+    try {
     if (nev == "") {
-        document.getElementById("nevhiba").innerHTML =
-            "Nem adtál meg semmit!"
+        throw new Error("Nem adtál meg semmit!")
     } else if (nev.length > 20 && szamok.test(nev)) {
-        document.getElementById("nevhiba").innerHTML =
-            "Túl hosszú a neved, és számot is tartalmaz!"
+        throw new Error("Túl hosszú a neved, és számot is tartalmaz!")
     } else if (nev.length < 8 && szamok.test(nev)) {
-        document.getElementById("nevhiba").innerHTML =
-            "Túl rövid a neved, és számot is tartalmaz!"
+        throw new Error("Túl rövid a neved, és számot is tartalmaz!")
     } else if (nev.length > 20) {
-        document.getElementById("nevhiba").innerHTML =
-            "Túl hosszú a neved! Maximum 20 karakter."
+        throw new Error("Túl hosszú a neved! Maximum 20 karakter.")
     } else if (nev.length < 8) {
-        document.getElementById("nevhiba").innerHTML =
-            "Túl rövid a neved! Minimum 8 karakter."
+        throw new Error("Túl rövid a neved! Minimum 8 karakter.")
     } else if (szamok.test(nev)) {
-        document.getElementById("nevhiba").innerHTML =
-            "A neved számot is tartalmaz!"
+        throw new Error("A neved számot is tartalmaz!")
     } else {
-        document.getElementById("nevhiba").innerHTML = "Sikerült!"
         joNev = true
+        document.getElementById("nevhiba").innerHTML = ("Sikerült!")
     }
-    // email ellenorzes
-    if (email == "") {
-        document.getElementById("emailhiba").innerHTML =
-            "Nem adtál meg semmit!"
+    }
+    catch(NevError) {
+        document.getElementById("nevhiba").innerHTML = NevError
+    }
+    
+    try {
+        if (email == "") {
+        throw new Error("Nem adtál meg semmit!")
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        document.getElementById("emailhiba").innerHTML =
-            "Nem megfelelő email formátum!"
+        throw new Error("Nem megfelelő email formátum!")
     } else {
-        document.getElementById("emailhiba").innerHTML = "Sikerült!"
         joEmail = true
+        document.getElementById("emailhiba").innerHTML = "Sikerült!"
+    }
+    }
+    catch (EmailError) {
+        document.getElementById("emailhiba").innerHTML = EmailError
     }
 }
 
 // regisztracio
 function regisztracio() {
     ellenorzes()
+    
     if (joNev == true && joEmail == true) {
         let vanNev = false
         let vanEmail = false
